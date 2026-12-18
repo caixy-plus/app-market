@@ -1,99 +1,124 @@
-# 应用商城 - 移动端 (App Market Mobile)
+<div align="center">
 
-应用商城跨平台移动端客户端，基于 Flutter 构建，支持 Android、iOS、macOS、Windows、Linux 和 Web。
+<img src="assets/icon/app_icon.png" width="110" alt="AppHub" />
 
-## 技术栈
+<h1>AppHub (App Market)</h1>
 
-| 层级 | 技术 | 版本 |
-|------|------|------|
-| 框架 | Flutter | 3.19+ |
-| 语言 | Dart | 3.0+ |
-| 状态管理 | Provider | ^6.1.1 |
-| 网络请求 | Dio | ^5.4.0 |
-| 本地存储 | SharedPreferences | ^2.2.2 |
-| 图片加载 | CachedNetworkImage | ^3.3.1 |
+<p><strong>Cross-Platform Flutter App Store Client for Desktop, Mobile &amp; Web</strong></p>
 
-## 功能特性
+<p>Browse curated apps by category, inspect version histories and ratings, manage installations, and interact with integrated platform AI services across Android, iOS, macOS, Windows, Linux, and Web.</p>
 
-- 应用浏览与搜索：按分类浏览、关键词搜索、排序筛选
-- 应用详情：查看应用信息、评分、版本历史
-- 安装管理：一键安装/卸载应用
-- 用户系统：登录注册、个人中心
-- 评分评论：对已安装应用进行评分和评论
-- 脑池 AI 对话：接入平台统一大模型 API
-- 自动 Token 续期：支持 Refresh Token 机制，401 时自动刷新
+<p>
+  <a href="https://github.com/caixy-plus/app-market/releases/latest"><img src="https://img.shields.io/github/v/release/caixy-plus/app-market?style=flat-square&label=Release&color=blue" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Web-555555?style=flat-square" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Stack-Flutter_%2B_Provider_%2B_Dio-02569B?style=flat-square" alt="Flutter + Provider + Dio" />
+</p>
 
-## 项目结构
+<p>
+  <strong>English</strong> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-```
-lib/
-├── api/              # API 客户端与数据模型
-│   ├── api_client.dart    # Dio 封装 + 自动 Token 刷新
-│   └── mock_data.dart     # 开发期 Mock 数据
-├── config/           # 应用配置
-├── models/           # 数据模型
-├── providers/        # 状态管理 (Provider)
-├── screens/          # 页面
-│   ├── home_screen.dart
-│   ├── app_list_screen.dart
-│   ├── app_detail_screen.dart
-│   ├── login_screen.dart
-│   ├── profile_screen.dart
-│   └── ...
-test/                 # 单元测试
-integration_test/     # 集成测试
-```
+<p>
+  <a href="#highlights">Highlights</a> ·
+  <a href="#download--install">Download</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#for-developers">For Developers</a>
+</p>
 
-## 开发环境
+</div>
 
-### 前置要求
+---
 
-- Flutter SDK ^3.10.1
-- Android Studio / Xcode (根据目标平台)
-- 运行中的后端服务 (本地 :8080)
+## Highlights
 
-### 启动步骤
+- **Category Discovery & Search** — Browse catalog categories, search apps by keyword, and sort or filter available packages effortlessly.
+- **App Details, Ratings & Reviews** — View detailed release notes, version histories, community star ratings, and submit reviews for installed apps.
+- **One-Click Install & Manage** — Download and launch or manage app installations directly from the unified store interface (`open_filex`, `permission_handler`).
+- **Seamless Auth & Auto Token Refresh** — Includes login, registration, and profile management backed by Dio interceptors that automatically refresh tokens on `401` responses.
+- **Built-in AI Assistant Chat** — Connects to the platform's unified LLM API for in-app discovery help and Q&A.
+
+---
+
+## Download & Install
+
+Prebuilt multi-platform releases are published on [GitHub Releases](https://github.com/caixy-plus/app-market/releases):
+
+| Platform | Package | Download |
+| :--- | :--- | :--- |
+| **Android** | `.apk` (`app-market-android.apk`) | [Latest Release](https://github.com/caixy-plus/app-market/releases/latest) |
+| **macOS** | `.dmg` (`app-market-macos.dmg`) | [Latest Release](https://github.com/caixy-plus/app-market/releases/latest) |
+| **Windows** (x64) | `.msi` (`app-market-windows.msi`) | [Latest Release](https://github.com/caixy-plus/app-market/releases/latest) |
+| **Web** | Static bundle `.zip` (`app-market-web.zip`) | [Latest Release](https://github.com/caixy-plus/app-market/releases/latest) |
+
+---
+
+## Quick Start
+
+### Run from Source (`Flutter 3.19+`, `Dart ^3.10.1`)
 
 ```bash
-# 安装依赖
+# 1. Clone the repository and install dependencies
+git clone https://github.com/caixy-plus/app-market.git
+cd app-market
 flutter pub get
 
-# 运行开发版本（自动选择可用设备）
-flutter run
+# 2. Point lib/config/app_config.dart to your backend endpoint if self-hosting
 
-# 或指定平台
-flutter run -d macos
-flutter run -d android
-flutter run -d ios
+# 3. Launch on your target device
+flutter run              # auto-selects available device
+flutter run -d macos     # or android | ios | windows | chrome
 ```
 
-### 构建发布包
+> [!TIP]
+> Update `baseUrl`, timeout thresholds, and pagination defaults in [`lib/config/app_config.dart`](lib/config/app_config.dart) when targeting a local or self-hosted backend server.
+
+---
+
+## For Developers
+
+<details>
+<summary><b>Tech Stack &amp; Project Structure</b></summary>
+
+- **Framework**: Flutter (`Dart ^3.10.1`)
+- **State & Networking**: `provider`, `dio` (with automatic Refresh Token retry)
+- **Persistence & Media**: `shared_preferences`, `cached_network_image`, `shimmer`
+
+```text
+app-market/
+├── lib/
+│   ├── api/               # api_client.dart (Dio + token refresh) & mock_data.dart
+│   ├── config/            # app_config.dart (API endpoint & timeout configuration)
+│   ├── models/            # App, user, review & category domain models
+│   ├── providers/         # Provider state stores
+│   └── screens/           # Home, AppList, AppDetail, Login, Profile & AI Chat screens
+├── test/                  # Unit & widget tests
+└── integration_test/      # End-to-end Flutter integration tests
+```
+
+</details>
+
+<details>
+<summary><b>Build &amp; Test Commands</b></summary>
 
 ```bash
-# Android APK
+# Build release artifacts
 flutter build apk --release
-
-# iOS
 flutter build ios --release
-
-# macOS
 flutter build macos --release
-```
+flutter build windows --release
+flutter build web --release --no-web-resources-cdn
 
-## 配置说明
-
-API 基础地址根据平台自动适配：
-- Android: `http://192.168.124.22:8080`
-- iOS/macOS/Windows: `http://localhost:8080`
-
-修改 `lib/config/app_config.dart` 可自定义。
-
-## 测试
-
-```bash
-# 单元测试
+# Run unit and integration tests
 flutter test
-
-# 集成测试
 flutter test integration_test/app_test.dart
 ```
+
+</details>
+
+---
+
+## Community
+
+- Feedback, bug reports, and ideas: [GitHub Issues](https://github.com/caixy-plus/app-market/issues) · [Releases](https://github.com/caixy-plus/app-market/releases)
+- Pull requests are welcome!
